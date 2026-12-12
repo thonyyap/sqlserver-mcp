@@ -58,7 +58,7 @@ configurar el servidor, más esta documentación:
 ```text
 sqlserver-mcp/
 ├── server.py          # Servidor MCP y sus nueve herramientas.
-├── manifest.json      # Metadatos y configuración portable de lanzamiento.
+├── manifest.json      # Metadatos y rutas de lanzamiento del equipo del autor.
 ├── requirements.txt   # Dependencias Python y rangos de versiones.
 ├── .env.example       # Plantilla de conexión sin credenciales reales.
 ├── .gitignore         # Exclusiones para datos locales y archivos generados.
@@ -118,8 +118,9 @@ comillas: `& "C:\ruta\Python312\python3.exe" --version`.
 
 ### Paso 3: instalar dependencias
 
-**Opción A: con tu Python instalado.** Es la opción que coincide con el comando
-`python3` del manifiesto:
+**Opción A: con tu Python instalado.** El manifiesto utiliza la ruta absoluta
+de `python3.exe` del equipo del autor. En otro equipo, ajusta esa ruta al
+intérprete donde instales las dependencias:
 
 ```powershell
 python3 -m pip install -r requirements.txt
@@ -304,21 +305,27 @@ proceso; no necesitas dejar otra consola del servidor abierta.
 ### ¿Para qué sirve `manifest.json`?
 
 El manifiesto declara el nombre, versión, plataforma, punto de entrada y
-comando de lanzamiento de la extensión. En este repositorio usa:
+comando de lanzamiento de la extensión. Está configurado con las rutas
+absolutas del equipo del autor:
 
 ```json
 "mcp_config": {
-  "command": "python3",
-  "args": ["${__dirname}/server.py"]
+  "command": "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python312\\python3.exe",
+  "args": [
+    "C:\\Users\\USER\\Desktop\\Nueva carpeta\\mcp\\Mcp_Base_datos\\MCP_SQLServer\\server.py"
+  ]
 }
 ```
 
-`${__dirname}` se sustituye por la carpeta de la extensión **en hosts que
-implementan el formato MCP Bundle**. No es una variable que Python o
-PowerShell sustituyan por sí mismos. El manifiesto no instala Python,
-dependencias ni ODBC, y este repositorio no entrega un paquete `.mcpb` listo
-para instalar. Para la configuración manual anterior, utiliza rutas absolutas
-reales y el intérprete donde instalaste las dependencias.
+Si clonas o mueves el proyecto, cambia `command` por la ruta real de tu Python
+y `args[0]` por la ruta real de `server.py`. Si usas un entorno virtual,
+`command` debe apuntar al `python.exe` de ese entorno. Conserva las barras
+invertidas duplicadas dentro del JSON.
+
+El manifiesto no instala Python, dependencias ni ODBC, y este repositorio no
+entrega un paquete `.mcpb` listo para instalar. Para la configuración manual
+del cliente utiliza las mismas rutas reales; el cliente debe admitir la
+configuración indicada en la sección anterior.
 [Especificación oficial del manifiesto](https://github.com/modelcontextprotocol/mcpb/blob/main/MANIFEST.md).
 
 ## 8. Herramientas disponibles y ejemplos

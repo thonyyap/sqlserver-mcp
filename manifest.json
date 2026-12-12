@@ -11,9 +11,9 @@
     "type": "python",
     "entry_point": "server.py",
     "mcp_config": {
-      "command": "python3",
+      "command": "C:\\Users\\USER\\AppData\\Local\\Programs\\Python\\Python312\\python3.exe",
       "args": [
-        "${__dirname}/server.py"
+        "C:\\Users\\USER\\Desktop\\Nueva carpeta\\mcp\\Mcp_Base_datos\\MCP_SQLServer\\server.py"
       ]
     }
   },
