@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "sqlserver-local",
+  "display_name": "SQL Server Local",
+  "version": "1.0.0",
+  "description": "MCP local de consultas SQL Server con autenticacion Windows.",
+  "author": {
+    "name": "Anthony Fernandez"
+  },
+  "server": {
+    "type": "python",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": [
+        "${__dirname}/server.py"
+      ]
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ],
+    "runtimes": {
+      "python": ">=3.12,<4.0"
+    }
+  }
+}

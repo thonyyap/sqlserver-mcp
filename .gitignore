@@ -1,0 +1,27 @@
+# Configuracion privada y archivos generados para esta maquina
+.env
+.env.*
+!.env.example
+manifest.local.json
+mcp_config.local.json
+
+# Entornos y cache de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Editores, registros y paquetes
+.vscode/
+.idea/
+*.log
+*.mcpb
+*.dxt
+dist/
+build/
+Thumbs.db
+.DS_Store
